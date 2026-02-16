@@ -1,0 +1,95 @@
+<div class="container my-5">
+
+  <div *ngIf="cartItems.size === 0 && cartToppings.size === 0" class="py-5">
+    <h1 class="text-muted mb-4">🛒 Your Cart is Empty</h1>
+    <p class="lead mb-4">Looks like you havent added anything yet.</p>
+
+    <div class="d-flex justify-content-center gap-3">
+      <a routerLink="/order" class="btn btn-primary btn-lg">
+        Order Pizza
+      </a>
+      <a routerLink="/build" class="btn btn-outline-success btn-lg">
+        Build Your Pizza
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="cartItems.size > 0">
+    <h2 class="mb-4 text-primary fw-bold">Your Pizza Orders</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let item of getCartItemsArray()">
+        <div class="card h-100 shadow-sm border-0">
+          <img 
+            [src]="item.image" 
+            class="card-img-top img-fluid" 
+            [alt]="item.name" 
+            style="height: 180px; object-fit: cover;">
+
+          <div class="card-body">
+            <h5 class="card-title">{{ item.name }}</h5>
+            <span 
+              class="badge mb-2"
+              [ngClass]="item.type === 'veg' ? 'bg-success' : 'bg-danger'">
+              {{ item.type }}
+            </span>
+
+            <div class="mb-2">
+              <h6 class="form-label fw-semibold">Quantity</h6>
+              <input 
+                type="number" 
+                class="form-control w-50" 
+                min="1"
+                [(ngModel)]="item.count">
+            </div>
+
+            <p class="fw-semibold text-success mb-0">₹{{ item.price }}</p>
+          </div>
+
+          <div class="card-footer bg-white border-0 text-end">
+            <button class="btn btn-outline-danger btn-sm" (click)="removeCartItem(item.id)">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-end">
+      <h4 class="fw-bold">Sub Total: ₹{{ getSubTotal() }}</h4>
+    </div>
+  </div>
+
+  <div *ngIf="cartItems.size > 0 || cartToppings.size > 0" class="mt-5 border-top pt-4">
+    <h3 class="fw-bold mb-3 text-primary">Order Summary</h3>
+
+    <div class="d-flex flex-column gap-2 fs-5">
+      <div *ngIf="cartItems.size > 0">Pizza: ₹{{ getSubTotal() }}</div>
+      <div *ngIf="cartToppings.size > 0">
+        <div class="dropdown mt-3">
+            <button 
+                class="btn btn-outline-secondary dropdown-toggle" 
+                type="button" 
+                id="toppingsDropdown" 
+                data-bs-toggle="dropdown" 
+                aria-expanded="false">
+                Ingredients({{ cartToppings.size }}): ₹{{ getToppingsTotal() }}
+            </button>
+
+            <ul class="dropdown-menu" aria-labelledby="toppingsDropdown">
+                <li *ngFor="let topping of getCartToppingsArray()">
+                <div class="dropdown-item d-flex justify-content-between align-items-center">
+                    <span>{{ topping.tname }}</span>
+                    <span class="text-success">₹{{ topping.price }}</span>
+                </div>
+            </ul>
+        </div>
+      <div class="fw-bold mt-2">Total: ₹{{ getSubTotal() + getToppingsTotal() }}</div>
+    </div>
+
+    <div class="mt-4 d-flex gap-3">
+      <button class="btn btn-success px-4" (click)="processPayment()">Pay Now</button>
+      <button class="btn btn-outline-danger px-4" (click)="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+</div>

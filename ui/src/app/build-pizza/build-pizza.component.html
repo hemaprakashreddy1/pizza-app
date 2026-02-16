@@ -1,0 +1,53 @@
+<div class="container my-5">
+  <p class="lead text-center">
+    Pizzeria now gives you options to build your own pizza.<br>
+    Customize your pizza by choosing ingredients from the list below!
+  </p>
+
+  <div class="table-responsive">
+    <table class="table align-middle table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th scope="col" class="text-center">Image</th>
+          <th scope="col">Topping</th>
+          <th scope="col" class="text-center">Add</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let topping of toppings">
+          <td class="text-center">
+            <img 
+              [src]="topping.image" 
+              [alt]="topping.tname" 
+              class="img-fluid rounded"
+              style="width: 70px; height: 70px; object-fit: cover;">
+          </td>
+          <td class="fw-semibold">
+            {{ topping.tname }} 
+            <span class="text-success ms-2">₹{{ topping.price }}</span>
+          </td>
+          <td class="text-center">
+            <div class="form-check d-inline-flex align-items-center">
+              <input 
+                class="form-check-input me-2" 
+                type="checkbox" 
+                [(ngModel)]="topping.checked"
+                (change)="toppingChanged(topping)">
+              <b class="text-center">Add</b>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <h3 class="text-primary fw-bold mb-0">Total Cost: ₹{{ totalCost }}</h3>
+    <button 
+      class="btn btn-success px-4 py-2" 
+      (click)="addToppingsToCart()" 
+      [disabled]="selectedCount === 0">
+      Build Your Pizza
+    </button>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="container my-4">
+  <div *ngIf="items && items.length > 0; else noItems">
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let item of items">
+        <div class="card h-100 shadow-sm">
+          <img [src]="item.image" [alt]="item.name" class="card-img-top img-fluid" style="height: 200px; object-fit: cover;">
+          
+          <div class="card-body">
+            <h5 class="card-title text-primary">{{ item.name }}</h5>
+            <span 
+              class="badge" 
+              [ngClass]="item.type === 'veg' ? 'bg-success' : 'bg-danger'">
+              {{ item.type === 'veg' ? 'Veg' : 'Non-Veg' }}
+            </span>
+
+            <p class="mt-2 text-muted">{{ item.description }}</p>
+
+            <h6 class="mt-3 fw-semibold">Ingredients</h6>
+            <p class="small text-secondary">{{ catIngredients(item.ingredients) }}</p>
+
+            <h6 class="fw-semibold">Toppings</h6>
+            <p class="small text-secondary">{{ catToppings(item.topping) }}</p>
+          </div>
+
+          <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-success">₹{{ item.price }}</h5>
+            <button 
+              class="btn"
+              [ngClass]="isInCart(item.id) ? 'btn-outline-danger' : 'btn-outline-primary'"
+              (click)="handleCart(item)">
+              {{ isInCart(item.id) ? 'Remove' : 'Add' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noItems>
+    <div class="text-center py-5">
+      <h2 class="text-muted">No items available</h2>
+    </div>
+  </ng-template>
+</div>
